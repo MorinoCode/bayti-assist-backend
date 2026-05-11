@@ -66,6 +66,9 @@ io.on('connection', (socket) => {
   socket.on('mic-stop', ({ toSocketId }) => {
     io.to(toSocketId).emit('mic-stop');
   });
+  socket.on('mic-unavailable', ({ toSocketId, reason }) => {
+    io.to(toSocketId).emit('mic-unavailable', { reason });
+  });
 
   // Signaling for Camera
   socket.on('cam-request', ({ workerId }) => {
@@ -82,6 +85,9 @@ io.on('connection', (socket) => {
   });
   socket.on('cam-stop', ({ toSocketId }) => {
     io.to(toSocketId).emit('cam-stop');
+  });
+  socket.on('cam-unavailable', ({ toSocketId, reason }) => {
+    io.to(toSocketId).emit('cam-unavailable', { reason });
   });
 
   socket.on('disconnect', () => {
